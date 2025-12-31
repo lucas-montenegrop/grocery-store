@@ -8,6 +8,8 @@
  */
 
 /** @type {Item[]} */
+
+
 const inventory = [
   { id: 1, name: "apple", price: 1.75, category: "fruit", quantity: 100 },
   { id: 2, name: "banana", price: 0.25, category: "fruit", quantity: 137 },
@@ -24,35 +26,53 @@ const inventory = [
 /**
  * Prints out the name of each item in the given array.
  * @param {Item[]} items - array of items
+ * console log is inside the braket as we want to print all the items name's
  */
+
 function logNames(items) {
-  // TODO: use `forEach`
+  items.forEach(item => {
+    console.log(item.name);
+  });
 }
+
+
 
 /**
  * @param {Item[]} items - array of items
  * @returns {string[]} an array of item names in all uppercase
  */
+
+// no need to name a new constant in this case
+// if you want to keep the result and store it you would need to define a new constant
+
 function getUppercaseNames(items) {
-  // TODO: use `map`
+  return items.map(item => item.name.toUpperCase());
 }
+
+
 
 /**
  * @param {Item[]} items - array of items
  * @param {number} id - id of the item to find
  * @returns {Item} - the item in `items` with the given `id`
  */
+
+//each line is an item COMMA look at the ID
+// does the item.id match the id numbers exactly 
 function getItemById(items, id) {
-  // TODO: use `find`
+  return items.find(item => item.id === id);
 }
+
 
 /**
  * @param {Item[]} items - array of items
  * @param {string} name - name of the item to find
  * @returns {number} the price of the item named `name` if found
  */
+
 function getItemPriceByName(items, name) {
-  // TODO: use a loop!
+  const foundItem = items.find(item => item.name === name);
+  return foundItem ? foundItem.price : undefined;
 }
 
 /**
@@ -60,25 +80,37 @@ function getItemPriceByName(items, name) {
  * @param {string} category
  * @returns {Item[]} array of items that belong to the given `category`
  */
+// filter will always return an array
 function getItemsByCategory(items, category) {
-  // TODO: use `filter`
+  return items.filter(item => item.category === category);
 }
 
 /**
  * @param {Item[]} items - array of items
  * @returns {number} the total quantity of all items
  */
+// ,0 is there because you are starting at zero 
+// you could also start at negative 100 if you had negative balance/debt 
+
 function countItems(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
 }
 
+/**
 /**
  * @param {Item[]} items - array of items
  * @returns {number} the cost of all given items
  */
+
 function getTotalPrice(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => {
+    return total + item.price;
+  }, 0);
 }
+
+
 
 // === READ BUT DO NOT CHANGE THE CODE BELOW ===
 
